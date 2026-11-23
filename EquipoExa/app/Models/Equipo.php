@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Equipo extends Model
 {
-    /** @use HasFactory<\Database\Factories\EquipoFactory> */
+
     use HasFactory;
+
+        protected function casts(): array
+    {
+        return [
+        
+        ];
+    }
 }

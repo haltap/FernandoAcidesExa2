@@ -18,3 +18,5 @@ Route::middleware('auth')->group( function () {
 Route::view('/inicio',  ['inicio'])->name('inicio');
 Route::post('/logout',  [LoginController::class, 'destroy'])->name('logout');
 });
+
+Route::get('/equipo',  [EquipoController::class, 'index'])->name('equipos.index');

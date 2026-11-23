@@ -4,14 +4,17 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Equipo;
 
 class EquipoSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+protected $equipo = 'equipo';
+
     public function run(): void
     {
-        //
+        if(Equipo::count === 0)
+            {
+                Equipo::factory(10)->create(); 
+            }
     }
 }

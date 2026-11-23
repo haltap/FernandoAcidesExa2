@@ -10,15 +10,12 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class EquipoFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+
+protected $model = "models";
     public function definition(): array
     {
         return [
-            //
+            'fecha_adquisicion' => 'date',
         ];
     }
 }

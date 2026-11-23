@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('equipos', function (Blueprint $table) {
             $table->id();
+            $table->String('codigo',30)->required();
+            $table->String('nombre',100);          
+            $table->String('marca',100);
+            $table->date('fecha_adquisicion');
+            $table->String('estado')->required();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('equipos');

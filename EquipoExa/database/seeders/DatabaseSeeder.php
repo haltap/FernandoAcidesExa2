@@ -18,9 +18,5 @@ class DatabaseSeeder extends Seeder
                     UsuarrioDemoSeeder::class,            
             ]);
 
-  //      User::factory()->create([
-    //        'name' => 'Test User',
-      //      'email' => 'test@example.com',
-     //   ]);
     }
 }
