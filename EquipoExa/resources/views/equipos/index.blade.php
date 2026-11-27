@@ -26,7 +26,7 @@
                     <td>{{ $equipo->fecha_adquisicion->format('d/m/Y') }}</td>
                     <td>{{ $equipo->estado }}</td>
                     <td>
-                        <span>Editar</span>
+                        <a href="{{ route('equipos.edit', $equipo) }}">Editar</a>
                         <span>Eliminar</span>
                     </td>
                 </tr>
