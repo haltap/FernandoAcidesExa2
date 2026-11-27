@@ -27,7 +27,13 @@
                     <td>{{ $equipo->estado }}</td>
                     <td>
                         <a href="{{ route('equipos.edit', $equipo) }}">Editar</a>
-                        <span>Eliminar</span>
+                        <form method="POST" action="{{ route('equipos.destroy', $equipo) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('¿Desea eliminar el equipo {{ $equipo->codigo }}?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
             @empty

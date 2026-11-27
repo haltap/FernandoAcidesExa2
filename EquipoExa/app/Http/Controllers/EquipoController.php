@@ -72,4 +72,12 @@ class EquipoController extends Controller
         return redirect()->route('equipos.index')
             ->with('exito', 'Equipo actualizado correctamente.');
     }
+
+    public function destroy(Equipo $equipo)
+    {
+        $equipo->delete();
+
+        return redirect()->route('equipos.index')
+            ->with('exito', 'Equipo eliminado correctamente.');
+    }
 }
