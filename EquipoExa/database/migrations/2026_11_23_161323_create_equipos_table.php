@@ -6,18 +6,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('equipos', function (Blueprint $table) {
             $table->id();
-            $table->String('codigo',30)->required();
-            $table->String('nombre',100);          
-            $table->String('marca',100);
+            $table->string('codigo', 30)->unique();
+            $table->string('nombre', 100);
+            $table->string('marca', 80);
             $table->date('fecha_adquisicion');
-            $table->String('estado')->required();
+            $table->enum('estado', ['disponible', 'asignado', 'mantenimiento']);
             $table->timestamps();
         });
     }

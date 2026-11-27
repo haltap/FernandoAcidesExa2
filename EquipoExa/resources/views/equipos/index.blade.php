@@ -1,32 +1,39 @@
 @extends('layouts.app')
-@section('contenido')
-<table>
-<thead>
-    <h1>Registro Personas</h1>
-    <tr>
-        <th>ID</th>
-        <th>CODIGO</th>
-        <th>NOMBRE</th>
-        <th>MARCA</th>
-        <th>FECHAABQUISICION</th>
-        <th>ESTADO</th>
-    </tr>
-</thead>
-<tbody>
-    <form method="POST" action="{{(equipos.index)}}">
-        @csrf
 
-        @forelse ($Equipos as $equipo)
-        <tr>
-            <td>{{'$equipo.id'}}</td>
-            <td>{{'$equipo.codigo'}}</td>
-            <td>{{'$equipo.nombre'}}</td>
-            <td>{{'$equipo.marca'}}</td>
-            <td>{{'$equipo.fecha_adquisicion'}}</td>
-            <td>{{'$equipo.estado'}}</td>
-        </tr>
-        @endforelse
-</form>
-</tbody>
-</table>
+@section('contenido')
+    <h1>Equipos informáticos</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Fecha de adquisición</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($equipos as $equipo)
+                <tr>
+                    <td>{{ $equipo->id }}</td>
+                    <td>{{ $equipo->codigo }}</td>
+                    <td>{{ $equipo->nombre }}</td>
+                    <td>{{ $equipo->marca }}</td>
+                    <td>{{ $equipo->fecha_adquisicion->format('d/m/Y') }}</td>
+                    <td>{{ $equipo->estado }}</td>
+                    <td>
+                        <span>Editar</span>
+                        <span>Eliminar</span>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">No hay equipos registrados.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 @endsection
